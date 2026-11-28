@@ -1,0 +1,2 @@
+record_id,doi,title,year,source,document_type,query_hits,in_corpus,screener_1_title_abstract,screener_2_title_abstract,title_abstract_decision,full_text_decision,exclusion_code,exclusion_reason,stream_if_included,notes
+2-s2.0-EXAMPLE,10.1016/j.array.2026.100799,A physics-informed machine learning for detecting suspicious satellite maneuvers (orbital manipulation),2026,Array,Article,Q1,No,Include,,Include,,,,,Example row: delete before use

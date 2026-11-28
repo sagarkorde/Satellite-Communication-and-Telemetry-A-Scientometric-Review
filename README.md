@@ -10,8 +10,9 @@ Data, code and supplementary material for a scientometric review of 65 journal p
   - **Venues:** 13 of 20 telemetry papers are in aerospace journals; none of the 12 intrusion-detection papers is.
   - **Authors:** no author publishes in both streams.
   - **Keywords:** telemetry or anomaly-detection keywords never co-occur with intrusion-detection, cybersecurity or cyber-threat keywords.
-  - **References:** only 10% of telemetry–intrusion paper pairs share a cited work, neither stream cites the other, and the coupling network puts all telemetry papers in their own cluster.
-- Telemetry detectors are evaluated against operational anomalies, intrusion detectors against terrestrial or simulated attack traffic. No study separates attacks from benign faults or tests attack detection on flight telemetry.
+  - **References:** only 10% of telemetry–intrusion paper pairs share a cited work (2.8% without the two intrusion papers that cite telemetry studies). Neither stream cites the other: 10–12% of citations possible by publication date occur within streams, none of the 289 across them. The coupling network puts all telemetry papers in their own cluster.
+- Telemetry detectors, including those on flight data, are evaluated against operational anomalies; intrusion detectors against terrestrial or simulated attack traffic. No study separates verified attacks from similar benign faults.
+- These findings describe the corpus. A 2026 paper outside it joins anomaly detection and cybersecurity in its keywords, so a documented search (see `protocol/`) is the next test.
 
 ## Repository layout
 
@@ -22,12 +23,13 @@ Data, code and supplementary material for a scientometric review of 65 journal p
 | `code/cowords.py` | Original keyword thesaurus and co-word clustering → `results/cowords.json` |
 | `code/sens.py` | Corrected and strict thesauri, frequency thresholds and the adjacent-paper exclusion (sensitivity runs) |
 | `code/scopus_analysis.py` | Citation counts, bibliographic coupling, direct citations and coupling clusters from a Scopus CSV export |
-| `code/make_supp.py`, `make_supp2.py`, `make_supp3.py` | Build the supplementary workbook (sheets S1–S11) |
+| `code/make_supp.py`, `make_supp2.py`, `make_supp3.py`, `make_supp4.py` | Build the supplementary workbook (sheets S1–S14) |
 | `code/authors_extra.py` | Author bylines taken from PDF first pages for papers not in `data/author_bylines.csv` |
 | `data/paper_audit.csv` | DOI audit of the 65 papers (Crossref-verified 20 November 2026), with file checksums |
 | `data/authors.json`, `data/author_map.json`, `data/author_bylines.csv` | Bylines and the disambiguated author keys for all 301 authorships |
 | `data/scopus_derived/` | Tables derived from the Scopus export of 25 November 2026: `citations.csv`, `coupling_pairs.csv` (all 1,770 pairs), `direct_citations.csv`, `summary.json` |
-| `supplementary/Supplementary_Coded_Corpus.xlsx` | Coded corpus, indicators, thesaurus, codebook, author map, keyword clusters, sensitivity runs, re-coding template, citations, coupling pairs and direct citations (S1–S11) |
+| `supplementary/Supplementary_Coded_Corpus.xlsx` | Coded corpus, indicators, thesaurus, codebook, author map, keyword clusters, sensitivity runs, re-coding template, citations, coupling pairs, direct citations, evidence chain and evaluation practice by stream, stream × type × year, and the six adjacent-setting papers (S1–S14) |
+| `protocol/` | Protocol for a documented Scopus search (queries, eligibility, PRISMA-style flow) and a screening-log template |
 
 ## Reproducing the analyses
 
@@ -40,6 +42,7 @@ python code/cowords.py        # co-word clusters (original thesaurus)
 python code/sens.py           # thesaurus, threshold and exclusion sensitivity
 python code/scopus_analysis.py <scopus_export.csv> data/scopus_derived
 python code/make_supp3.py     # refresh sheets S9–S11 of the workbook
+python code/make_supp4.py     # refresh sheets S12–S14
 ```
 
 `make_supp.py` and `make_supp2.py` rebuild sheets S1–S8. The metric screen in `make_supp2.py` reads text extracted from the PDFs with Poppler `pdftotext` into `txt/Pxx_raw.txt`.

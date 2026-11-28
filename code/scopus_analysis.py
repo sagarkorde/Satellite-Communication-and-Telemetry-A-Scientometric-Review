@@ -148,6 +148,31 @@ def main(path, outdir='out'):
         for r in C.sort_values('pid').itertuples():
             w.writerow([r.pid, P[r.pid][0], stream[r.pid], r.cites, r.refs, lab[r.pid]])
 
+    # concentration of S2-S3 coupling and secondary stream tags ---------------
+    S2 = {p for p in pids if stream[p] == 'S2'}; S3 = {p for p in pids if stream[p] == 'S3'}
+    bridge_count = collections.Counter()
+    for (a, b), v in pairs.items():
+        if v > 0 and {stream[a], stream[b]} == {'S2', 'S3'}:
+            bridge_count[a if a in S2 else b] += 1
+    bridges = [p for p, _ in bridge_count.most_common(2)]
+
+    def cross(A, Bs, excl=()):
+        ps = [v for (a, b), v in pairs.items() if a not in excl and b not in excl
+              and ((a in A and b in Bs) or (a in Bs and b in A))]
+        return {'pairs': len(ps), 'coupled': sum(v > 0 for v in ps)}
+    # secondary stream tags as coded in S1 (column "Secondary stream")
+    SECONDARY = {'P05': 'S1', 'P07': 'S2', 'P19': 'S3', 'P32': 'S3', 'P63': 'S3', 'P42': 'S2', 'P56': 'S5', 'P61': 'S5', 'P22': 'S6'}
+    S2x = S2 | {p for p in pids if SECONDARY.get(p) == 'S2'}
+    S3x = S3 | {p for p in pids if SECONDARY.get(p) == 'S3'}
+
+    # direct citations relative to citations possible by publication date ----
+    def citable(A, Bs):
+        return sum(1 for a in A for b in Bs if a != b and a in set(pids) and P[b][0] <= P[a][0])
+    allS2 = {p for p in P if stream[p] == 'S2'}; allS3 = {p for p in P if stream[p] == 'S3'}
+    timing = {}
+    for lab, A, Bs in [('S3->S3', allS3, allS3), ('S2->S2', allS2, allS2), ('S3->S2', allS3, allS2), ('S2->S3', allS2, allS3)]:
+        timing[lab] = {'possible': citable(A, Bs), 'observed': sum(1 for a, b in D if a in A and b in Bs)}
+
     summary = {
         'indexed_papers': len(C), 'missing_from_export': sorted(set(P) - set(C.pid)),
         'export_records_outside_corpus': S[S.pid.isna()]['Title'].tolist(),
@@ -157,7 +182,12 @@ def main(path, outdir='out'):
         'references_total': int(C.refs.sum()),
         'pairs_total': len(pairs), 'pairs_coupled': sum(v > 0 for v in pairs.values()),
         'S3-S3': pstats('S3-S3'), 'S2-S2': pstats('S2-S2'), 'S2-S3': pstats('S2-S3'), 'S3-S5': pstats('S3-S5'),
+        'S2-S3_bridging_papers': bridges,
+        'S2-S3_without_bridges': cross(S2, S3, bridges),
+        'S2-S3_with_secondary_tags': cross(S2x, S3x),
+        'S2-S3_with_secondary_tags_without_bridges': cross(S2x, S3x, bridges),
         'direct_citations': len(D),
+        'direct_citations_vs_possible_by_date': timing,
         'direct_S2_S3': sum(1 for a, b in D if {stream[a], stream[b]} == {'S2', 'S3'}),
         'direct_from_S3': dict(collections.Counter(stream[b] for a, b in D if stream[a] == 'S3')),
         'clusters_seed7': [dict(collections.Counter(stream[p] for p in c)) for c in cm], 'modularity': round(Q, 3),
