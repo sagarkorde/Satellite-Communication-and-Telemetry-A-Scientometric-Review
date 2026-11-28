@@ -1,0 +1,101 @@
+{
+ "indexed_papers": 60,
+ "missing_from_export": [
+  "P20",
+  "P49",
+  "P50",
+  "P51",
+  "P57"
+ ],
+ "export_records_outside_corpus": [
+  "QPCASIN: A Quantum-Defended Privacy-Aware Preemptive Handover-Enabled Continuous Authentication in Space Information Networks",
+  "A Biologically Inspired Cost-Efficient Zero-Trust Security Approach for Attacker Detection and Classification in Inter-Satellite Communication Networks"
+ ],
+ "citations_total": 1506,
+ "citations_median": 14.0,
+ "h_index": 22,
+ "uncited": 3,
+ "median_by_year": {
+  "2023": 38.0,
+  "2024": 22.0,
+  "2025": 14.0,
+  "2026": 3.0
+ },
+ "references_total": 4335,
+ "pairs_total": 1770,
+ "pairs_coupled": 415,
+ "S3-S3": {
+  "pairs": 190,
+  "coupled": 106,
+  "mean_shared": 1.43
+ },
+ "S2-S2": {
+  "pairs": 55,
+  "coupled": 28,
+  "mean_shared": 0.8
+ },
+ "S2-S3": {
+  "pairs": 220,
+  "coupled": 22,
+  "mean_shared": 0.13
+ },
+ "S3-S5": {
+  "pairs": 160,
+  "coupled": 0,
+  "mean_shared": 0.0
+ },
+ "direct_citations": 74,
+ "direct_S2_S3": 0,
+ "direct_from_S3": {
+  "S3": 28,
+  "S4": 4
+ },
+ "clusters_seed7": [
+  {
+   "S5": 6,
+   "S6": 1
+  },
+  {
+   "S3": 20,
+   "S4": 3
+  },
+  {
+   "S2": 11,
+   "S1": 11,
+   "S6": 5,
+   "S5": 2,
+   "S4": 1
+  }
+ ],
+ "modularity": 0.445,
+ "telemetry_cluster_over_100_seeds": {
+  "normalised": {
+   "runs": 100,
+   "telemetry_papers_in_main_cluster": {
+    "20": 67,
+    "19": 33
+   },
+   "S3_papers_outside (runs)": {
+    "P37": 33
+   },
+   "non_S3_S4_papers_inside (runs)": {
+    "P41": 7,
+    "P18": 7
+   }
+  },
+  "raw": {
+   "runs": 100,
+   "telemetry_papers_in_main_cluster": {
+    "20": 89,
+    "19": 11
+   },
+   "S3_papers_outside (runs)": {
+    "P37": 11
+   },
+   "non_S3_S4_papers_inside (runs)": {
+    "P41": 34,
+    "P18": 34
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+# Copyrighted full texts and their extractions are not distributed
+*.pdf
+txt/
+# Raw Scopus exports are licensed and not redistributed
+*scopus*export*.csv
+scopus_raw/
+# Generated outputs
+results/*.json
+__pycache__/
+*.pyc
+~$*
